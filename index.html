@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fujiko Ramen - Authentic Japanese Ramen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* EDIT WARNA DI SINI */
+            --primary-red: #FF4444;
+            --dark-bg: #1a1a1a;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --text-dark: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--dark-bg);
+            padding: 1rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* LOGO */
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 8px;
+        }
+
+        .logo img {
+            height: 70px;
+            width: 70px;
+        }
+
+        .logo1 {
+            margin: 0;
+            padding: 0;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .logo1 span {
+            color: var(--primary-red);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-red) 0%, #cc0000 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🍜';
+            position: absolute;
+            font-size: 30rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--white);
+            color: var(--primary-red);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 5rem 5%;
+            animation: fadeIn 1s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+       .section-title {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 3rem;
+    color: var(--dark-bg);
+    display: block;
+    margin-left: auto;
+    margin-right: auto; 
+    position: relative; 
+}
+
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-red);
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            background: var(--light-gray);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 2;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* CABANG SECTION */
+        .cabang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .cabang-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .cabang-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255,68,68,0.2);
+        }
+
+        .cabang-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.icon-img {
+    width: 80px;      /* bebas kamu atur */
+    height: 80px;     /* buat ukurannya sama */
+    object-fit: contain;
+}
+
+
+        .cabang-card h3 {
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .cabang-card p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-red);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--dark-bg);
+        }
+
+        /* MENU SECTION */
+        .menu {
+            background: var(--light-gray);
+        }
+        .menu-img {
+         width: 100%;
+         height: 200px;
+         object-fit: cover;
+         border-radius: 10px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* EDIT GAMBAR MENU DI SINI - Ganti background-color dengan background-image */
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-red) 0%, #ff8888 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .menu-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .menu-info h3 {
+            color: var(--dark-bg);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* GALLERY SECTION */
+        .gallery {
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            aspect-ratio: 1/1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: var(--white);
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            background: var(--primary-red);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .lightbox-close:hover {
+            transform: rotate(90deg);
+        }
+
+        /* BOOKING SECTION */
+        .booking {
+            background: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .booking .section-title {
+            color: var(--white);
+        }
+
+        .booking p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-booking {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--primary-red);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255,68,68,0.4);
+        }
+
+        .btn-booking:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,68,68,0.6);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0a0a0a;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--dark-bg);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cabang-grid,
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container">
+            <!-- EDIT LOGO TEXT DI SINI -->
+            <a href="" class="logo">
+                <img src="fujiko1.png" alt="Fujiko Ramen Logo" id="logoImg">
+                 <p class="logo1">FUJIKO<span>ふじこ</span></p>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#cabang">Cabang</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#booking">Booking</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-logo-wrapper">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="Fujiko Logo" class="hero-logo" id="heroLogo">
+                <h1 id="typing">FUJIKO RAMEN</h1>
+            </div>
+          <span style="
+    font-family: 'Noto Sans JP', sans-serif !important;
+    font-weight: 999 !important;
+    display: inline-block !important;
+    font-size: 20px !important;
+    margin-top: -10px;">
+    藤子ラーメン
+</span>
+
+<div style="height: 19px;"></div> <!-- jarak kecil -->
+
+
+
+
+            <!-- EDIT NOMOR WHATSAPP DI SINI (ganti 628xxxxxx dengan nomor lengkap) -->
+            <a href="https://wa.me/6281289240007?text=Halo%20Fujiko%20Ramen,%20saya%20ingin%20booking%20meja" class="btn">Book Meja via WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Tentang Kami</h2>
+            <div class="about-content">
+                <p>
+                    <strong>Fujiko Ramen</strong> lahir dari kecintaan mendalam terhadap kuliner Jepang autentik. 
+                    Kami percaya bahwa semangkuk ramen bukan sekadar makanan, melainkan sebuah karya seni 
+                    yang menggabungkan teknik tradisional, bahan premium, dan dedikasi tinggi.
+                </p>
+                <p>
+                    Setiap kuah kami direbus selama berjam-jam untuk menghasilkan cita rasa mendalam yang kaya umami. 
+                    Mie kami dibuat segar setiap hari dengan tekstur kenyal sempurna. Topping dipilih dengan cermat 
+                    dari supplier terpercaya untuk memastikan kualitas terbaik di setiap sajian.
+                </p>
+                <p>
+                    Di Fujiko Ramen, kami tidak hanya menyajikan ramen—kami menghadirkan pengalaman kuliner Jepang 
+                    yang autentik, hangat, dan penuh kenangan.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CABANG SECTION -->
+    <section id="cabang">
+        <div class="container">
+            <h2 class="section-title">Cabang Kami</h2>
+            <div class="cabang-grid">
+                <!-- CABANG 1 -  -->
+                <div class="cabang-card">
+                   <img src="fujiko1.png" alt="Icon Cabang" class="icon-img">
+                    <h3>Fujiko Ramen Cicurug</h3>
+                    <p>
+                       Nyangkowek, Kec. Cicurug<br>
+                        Kabupaten Sukabumi, Jawa Barat 43359<br>
+                        📞 083871087797
+                    </p>
+                    <a href="https://maps.app.goo.gl/mwhPuSMvCPyv2TRS8" class="btn-secondary" target="_blank">Lihat Lokasi</a>
+                </div>
+
+                <!-- CABANG 2 - EDIT ALAMAT & LINK GOOGLE MAPS DI SINI -->
+                <div class="cabang-card">
+                    <img src="fujiko1.png" alt="Icon Cabang" class="icon-img">
+                    <h3>Fujiko Ramen Tenjoayu</h3>
+                    <p>
+                        Jl. Alternatif Tenjoayu No.15, Nanggerang <br>
+                        Kec. Cicurug, Kabupaten Sukabumi, Jawa Barat 43359<br>
+                        📞 081289240007
+                    </p>
+                    <a href="https://maps.app.goo.gl/rUHWRAU4RDqk63TR7" class="btn-secondary" target="_blank">Lihat Lokasi</a>
+                </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title">BEST SELLER!</h2>
+            <div class="menu-grid">
+                <!-- MENU 1 - EDIT GAMBAR: Ganti emoji dengan <img> atau background-image di CSS -->
+                <div class="menu-card">
+                     <img src="img/chickenramen1.jpeg" class="menu-img" alt="Hambagu">
+                    <div class="menu-info">
+                        <h3>Chicken Ramen</h3>
+                        <p>Kuah kaldu ayam gurih yang dimasak lama, dengan ayam lembut dan mie kenyal.</p>
+                    </div>
+                </div>
+
+                <!-- MENU 2 -->
+                <div class="menu-card">
+                       <img src="img/ebi.jpeg" class="menu-img" alt="Ebi Ramen">
+                    <div class="menu-info">
+                        <h3>Ebi Ramen ( Ramen Udang )</h3>
+                        <p>Kuah udang beraroma kuat dengan rasa umami, disajikan dengan ebi juicy dan mie lembut.</p>
+                    </div>
+                </div>
+
+                <!-- MENU 3 -->
+                <div class="menu-card">
+                     <img src="img/ika.webp" class="menu-img" alt="Ebi Ramen">
+                    <div class="menu-info">
+                        <h3>Ika Ramen</h3>
+                        <p>Kuah ramen segar dengan aroma laut, disajikan bersama potongan cumi empuk.</p>
+                    </div>
+                </div>
+
+                <!-- MENU 4 -->
+                <div class="menu-card">
+                    <img src="img/chickenkari.webp" class="menu-img" alt="Chicken Kari Ramen">
+                    <div class="menu-info">
+                        <h3>Chicken Kari Ramen</h3>
+                        <p>Kuah kari Jepang yang hangat dan creamy, dipadukan dengan ayam lembut dan mie kenyal.</p>
+                    </div>
+                </div>
+
+                <!-- MENU 5 -->
+                <div class="menu-card">
+                 <img src="img/sushichiken.webp" class="menu-img" alt="Chicken SUshi">
+                    <div class="menu-info">
+                        <h3>Chicken Sushi</h3>
+                        <p>Potongan ayam lembut dibalut nasi sushi dengan rasa gurih dan ringan.</p>
+                    </div>
+                </div>
+                  <!-- MENU 6 -->
+                <div class="menu-card">
+                    <img src="img/karimaguro.jpg" class="menu-img" alt="Maguro Kare">
+                    <div class="menu-info">
+                        <h3>Maguro Kare</h3>
+                        <p>Kare Jepang gurih dengan potongan ikan tuna (maguro) lembut dan kaya rasa.</p>
+                    </div>
+                </div>
+                 <!-- MENU 7 -->
+                <div class="menu-card">
+                     <img src="img/blue ocean.jpeg" class="menu-img" alt="Blue Ocean">
+                    <div class="menu-info">
+                        <h3>Blue Ocean</h3>
+                        <p>Minuman biru segar dengan rasa citrus manis dan aroma tropis.</p>
+                    </div>
+                </div>
+                <!-- MENU 8 -->
+                <div class="menu-card">
+                     <img src="img/duren'.jpeg" class="menu-img" alt="Durian Cheese">
+                    <div class="menu-info">
+                        <h3>Durian Cheese</h3>
+                        <p>Minuman creamy dengan perpaduan durian lembut dan keju manis yang khas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Gallery</h2>
+            <div class="gallery-grid">
+               
+                <div class="gallery-item" onclick="openLightbox('img/dalem.png')">
+                    <img src="img/dalem.png" alt="Interior Restoran">
+                    <div class="gallery-overlay">
+                        <h3>Interior Elegan</h3>
+                        <p>Suasana Jepang Modern</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('img')">
+                    <img src="img/luar.png" alt="Exterior Restoran">
+                    <div class="gallery-overlay">
+                        <h3>Eksterior Sejuk</h3>
+                        <p>Suasana Adem, Parkir Luas</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('img/interior2.png')">
+                    <img src="img/interior2.png" alt="Interior Cabang 2">
+                    <div class="gallery-overlay">
+                        <h3>Interior Cabang 2</h3>
+                        <p>Suasana Jepang, Lebih Luas</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('img/luar2.png')">
+                    <img src="img/luar2.png" alt="Exterior Cabang 2">
+                    <div class="gallery-overlay">
+                        <h3>Eksterior Cabang 2</h3>
+                        <p>Suasana Cozy, Dan Bernuansa Jepang</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <div class="lightbox-close" onclick="closeLightbox()">×</div>
+            <img id="lightbox-img" src="" alt="Gallery Image">
+        </div>
+    </div>
+
+    <!-- BOOKING SECTION -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2 class="section-title">Reservasi Sekarang</h2>
+            <p>Jangan sampai kehabisan tempat! Pesan meja Anda sekarang melalui WhatsApp</p>
+            <!-- EDIT NOMOR WHATSAPP DI SINI -->
+            <a href="https://wa.me/6281289240007?text=Halo%20Fujiko%20Ramen,%20saya%20ingin%20reservasi%20meja" class="btn-booking">Pesan Meja Sekarang via WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 rappp. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // LOAD LOGO FROM UPLOADED IMAGE
+        const logoImg = document.getElementById('logoImg');
+        // EDIT: Ganti dengan URL logo yang sudah diupload
+        logoImg.src = 'fujiko1.png'; // Placeholder, ganti dengan logo asli
+
+        // Jika ingin menggunakan logo dari image yang diupload, paste base64 atau URL di atas
+        
+        // MOBILE MENU TOGGLE
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // CLOSE MENU WHEN LINK CLICKED
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // SMOOTH SCROLL
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // LIGHTBOX FUNCTIONS
+        function openLightbox(imgSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close lightbox with ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+        
+const el = document.getElementById("typing");
+const text = "FUJIKO RAMEN";
+let i = 0;
+
+function typeWriter() {
+    el.textContent = text.substring(0, i) + " 🍜 "; // cursor
+    i++;
+
+    if (i <= text.length) {
+        setTimeout(typeWriter, 150); // kecepatan ketik
+    } else {
+        // Hilangin cursor setelah selesai
+        el.textContent = text;
+    }
+}
+
+typeWriter();
+
+
+    </script>
+</body>
+</html>
